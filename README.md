@@ -1,6 +1,7 @@
 # Backend Engineering Portfolio
 
 [![Build](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/actions/workflows/build.yml/badge.svg)](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/shariquefaizi94-beep/backend-portfolio-projects?logo=github)](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/releases/latest)
 [![Java](https://img.shields.io/badge/Java-21-blue.svg)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -108,6 +109,8 @@ backend-portfolio-projects/
 ```
 
 ## 🚀 Quick Start
+
+Prebuilt JARs for every service are attached to the [latest release](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/releases/latest), and each module is published as a Maven package under [Packages](https://github.com/shariquefaizi94-beep?tab=packages&repo_name=backend-portfolio-projects).
 
 ### Prerequisites
 
