@@ -1,0 +1,67 @@
+name: Release
+# Publishes a GitHub release (with build artifacts) and the package for the version in the repository.
+# Runs when this file changes on main, on a v* tag, or by hand. Re-running is safe: assets are replaced.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          server-id: github
+      - name: Build every module
+        run: ./mvnw -B -ntp -DskipTests package
+
+      - id: v
+        name: Resolve version
+        run: |
+          set -euo pipefail
+          version="$(./mvnw -q -B help:evaluate -Dexpression=project.version -DforceStdout)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected X.Y.Z, got '$version'"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Create or update the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.v.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          find . -path '*/target/*.jar' ! -name '*-plain.jar' ! -name '*sources*' ! -name '*.original' -exec cp {} release-assets/ \;
+          ( cd release-assets && if ls * >/dev/null 2>&1; then sha256sum * > SHA256SUMS.txt; fi )
+          shopt -s nullglob
+          files=(release-assets/*)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if (( ${#files[@]} )); then gh release upload "$TAG" "${files[@]}" --clobber; fi
+          else
+            gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" --title "Backend Portfolio Projects $TAG" --generate-notes
+          fi
+          echo "Release: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish Maven packages to GitHub Packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          ./mvnw -B -ntp -DskipTests deploy
+          -DaltDeploymentRepository=github::https://maven.pkg.github.com/${{ github.repository }}
