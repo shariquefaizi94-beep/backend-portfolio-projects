@@ -1,0 +1,26 @@
+server:
+  port: 8083
+  shutdown: graceful
+
+spring:
+  application:
+    name: issuer-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.nexaforge.agentwall: DEBUG
+  pattern:
+    console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

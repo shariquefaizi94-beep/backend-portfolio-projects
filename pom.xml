@@ -56,6 +56,9 @@
         
         <!-- Project 6: Observability & Reliability Platform -->
         <module>observability-reliability-platform</module>
+
+        <!-- Project 7: AgentWall AI -->
+        <module>agentwall-ai</module>
     </modules>
 
     <properties>

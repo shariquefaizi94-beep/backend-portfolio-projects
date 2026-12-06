@@ -1,0 +1,32 @@
+server:
+  port: 8085
+  shutdown: graceful
+
+spring:
+  application:
+    name: admin-service
+
+agentwall:
+  services:
+    policy-url: ${POLICY_SERVICE_URL:http://localhost:8082}
+    ledger-url: ${LEDGER_SERVICE_URL:http://localhost:8084}
+    gateway-url: ${GATEWAY_SERVICE_URL:http://localhost:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.nexaforge.agentwall: DEBUG
+  pattern:
+    console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

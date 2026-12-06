@@ -1,0 +1,142 @@
+version: '3.8'
+
+services:
+  # ─── PostgreSQL (shared, separate databases per service) ──
+  postgres:
+    image: postgres:16-alpine
+    container_name: agentwall-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-databases.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Kafka (KRaft — no Zookeeper) ──────────────────────
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: agentwall-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      CLUSTER_ID: AgentWallAiKRaftClusterId1
+    healthcheck:
+      test: [ "CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092" ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # ─── Open Policy Agent ─────────────────────────────────
+  opa:
+    image: openpolicyagent/opa:0.63.0
+    container_name: agentwall-opa
+    command: [ "run", "--server", "--addr", "0.0.0.0:8181" ]
+    ports:
+      - "8181:8181"
+
+  # ─── AgentWall AI services ─────────────────────────────
+  attest-service:
+    build: ./attest-service
+    container_name: agentwall-attest
+    ports:
+      - "8081:8081"
+    environment:
+      TRUST_DOMAIN: agentwall.local
+
+  policy-service:
+    build: ./policy-service
+    container_name: agentwall-policy
+    ports:
+      - "8082:8082"
+    environment:
+      DB_USERNAME: policy_user
+      DB_PASSWORD: policy_pass
+      OPA_BASE_URL: http://opa:8181
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opa:
+        condition: service_started
+
+  issuer-service:
+    build: ./issuer-service
+    container_name: agentwall-issuer
+    ports:
+      - "8083:8083"
+
+  ledger-service:
+    build: ./ledger-service
+    container_name: agentwall-ledger
+    ports:
+      - "8084:8084"
+    environment:
+      DB_USERNAME: ledger_user
+      DB_PASSWORD: ledger_pass
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  gateway-service:
+    build: ./gateway-service
+    container_name: agentwall-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      DB_USERNAME: gateway_user
+      DB_PASSWORD: gateway_pass
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      ATTEST_SERVICE_URL: http://attest-service:8081
+      POLICY_SERVICE_URL: http://policy-service:8082
+      ISSUER_SERVICE_URL: http://issuer-service:8083
+      LEDGER_SERVICE_URL: http://ledger-service:8084
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      attest-service:
+        condition: service_started
+      policy-service:
+        condition: service_started
+      issuer-service:
+        condition: service_started
+      ledger-service:
+        condition: service_started
+
+  admin-service:
+    build: ./admin-service
+    container_name: agentwall-admin
+    ports:
+      - "8085:8085"
+    environment:
+      POLICY_SERVICE_URL: http://policy-service:8082
+      LEDGER_SERVICE_URL: http://ledger-service:8084
+      GATEWAY_SERVICE_URL: http://gateway-service:8080
+    depends_on:
+      - policy-service
+      - ledger-service
+      - gateway-service
+
+volumes:
+  postgres_data:

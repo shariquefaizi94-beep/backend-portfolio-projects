@@ -1,0 +1,30 @@
+server:
+  port: 8081
+  shutdown: graceful
+
+spring:
+  application:
+    name: attest-service
+
+agentwall:
+  attest:
+    trust-domain: ${TRUST_DOMAIN:agentwall.local}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.nexaforge.agentwall: DEBUG
+  pattern:
+    console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

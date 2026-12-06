@@ -22,8 +22,9 @@ Production-quality backend engineering portfolio demonstrating distributed syste
 | 4 | [Production API Platform](production-api-platform/) | API Gateway with GraphQL & rate limiting | 69 | GraphQL/DGS, JWT, Rate Limiting, API Gateway |
 | 5 | [Cloud-Native Microservices](cloud-native-microservices/) | Kubernetes-ready microservices platform | 47 | Kubernetes, Istio, OpenFeign, Kustomize |
 | 6 | [Observability & Reliability Platform](observability-reliability-platform/) | Full observability stack with SLOs | 164 | Prometheus, Grafana, Jaeger, SLO Management |
+| 7 | [AgentWall AI](agentwall-ai/) | Identity & delegation broker for AI agents (6-service PoC) | 0 (PoC) | SPIFFE/SPIRE, OPA, OAuth2 (RFC 8693), Kafka |
 
-**Total: 369 tests across 6 production-quality projects**
+**Total: 369 tests across 6 production-quality projects, plus a 7th proof-of-concept project**
 
 ## ✨ Skills Demonstrated
 
@@ -154,6 +155,13 @@ mvn spring-boot:run
 cd observability-reliability-platform
 docker-compose up -d
 # Access: App (8080), Prometheus (9090), Grafana (3000), Jaeger (16686)
+
+# Project 7: AgentWall AI (full 6-service broker)
+cd agentwall-ai
+mvn -DskipTests clean package
+docker compose up -d --build
+./scripts/demo.sh
+# Access: Gateway (8080), Attest (8081), Policy (8082), Issuer (8083), Ledger (8084), Admin (8085), OPA (8181)
 ```
 
 ## 📊 Project Details
@@ -246,6 +254,20 @@ docker-compose up -d
 - **Stack**: Prometheus, Grafana (with dashboards), Jaeger, Alertmanager
 
 **Test Coverage**: 164 unit tests
+
+### Project 7: AgentWall AI
+
+**Problem**: AI agents calling tools mostly run on static, over-permissioned credentials — API keys shared across every call, with no per-call scoping, short lifetime, or audit trail. Non-human identities already outnumber human ones in the average enterprise, and governance over them lags badly.
+
+**Solution**: An open-source identity and delegation broker in front of every agent-to-tool call:
+- **gateway-service**: the only component an agent talks to; orchestrates the rest
+- **attest-service**: resolves the caller's SPIFFE ID from its presented SVID
+- **policy-service**: embeds real Open Policy Agent; Rego policy returns the *attenuated* grant (never wider than what was requested)
+- **issuer-service**: mints a short-lived, signed OAuth2 JWT "warrant" (RFC 8693) and serves its JWKS
+- **ledger-service**: Kafka-consumed, hash-chained, append-only audit trail with a Postgres-backed query API
+- **admin-service**: REST API for policy authoring and ledger search
+
+**Status**: a working, honestly-scoped v1 proof-of-concept — six services that build, package and run together end-to-end via one `docker compose up`, with a scripted 90-second demo. See [`agentwall-ai/README.md`](agentwall-ai/README.md) for exactly what is and is not built yet (real SPIRE attestation, key rotation and an admin UI are the documented next steps, not silent gaps).
 
 ## 🛠️ Tech Stack Summary
 
