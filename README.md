@@ -4,8 +4,12 @@
 [![Java](https://img.shields.io/badge/Java-21-blue.svg)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/backend-portfolio-projects?style=social)](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/stargazers)
 
 Production-quality backend engineering portfolio demonstrating distributed systems, microservices, event-driven architecture, and cloud-native patterns. All projects are original code designed to showcase senior/staff-level backend engineering skills.
+
+> [!TIP]
+> Learning sagas, the transactional outbox or SLOs? **[Star this repo](https://github.com/shariquefaizi94-beep/backend-portfolio-projects/stargazers)** to keep it handy, and fork it to experiment — every project runs locally with Docker Compose.
 
 ## 🏗️ Projects Overview
 
@@ -283,6 +287,19 @@ mvn test jacoco:report
 
 ## 🎯 Architecture Highlights
 
+### Event-Driven Order Platform (Project 2)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/order-platform-dark.svg">
+    <img src="assets/diagrams/order-platform-light.svg" alt="Event-driven order platform: the client creates an order in the Order Service, which saves the order and an outbox row in one database transaction; the outbox poller publishes OrderCreated to Kafka; Payment, Inventory and Shipping services each consume the previous step's event and publish their result back to Kafka; the saga consumer updates the order status and the Notification Service listens to all events" width="760">
+  </picture>
+</p>
+
+The order and its outbox event are written in **one database transaction**, so an event is never lost or published for a rolled-back order. Each service consumes the previous step's event, keeps its own PostgreSQL database and publishes its result back to Kafka — a choreography saga with no central coordinator.
+
+<sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/order-platform.archify.json`](assets/diagrams/order-platform.archify.json).</sub>
+
 ### API Gateway Pattern (Project 4)
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
@@ -339,6 +356,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Sharique Faizi**
 - GitHub: [@shariquefaizi94-beep](https://github.com/shariquefaizi94-beep)
+- LinkedIn: [sharique-faizi](https://www.linkedin.com/in/sharique-faizi)
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If this portfolio helped you learn a pattern, a ⭐ is appreciated.
 
 ---
 
