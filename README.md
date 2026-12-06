@@ -300,6 +300,19 @@ The order and its outbox event are written in **one database transaction**, so a
 
 <sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/order-platform.archify.json`](assets/diagrams/order-platform.archify.json).</sub>
 
+#### One order, event by event
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/order-saga-sequence-dark.svg">
+    <img src="assets/diagrams/order-saga-sequence-light.svg" alt="Sequence of a successful order: the client posts the order with an idempotency key; the Order service saves the order and an OrderCreated outbox row in one transaction and returns 201 PAYMENT_PROCESSING; the outbox poller publishes OrderCreated; Payment publishes PaymentCompleted, which the Order service and Inventory both consume; Inventory publishes InventoryReserved, consumed by the Order service and Shipping; Shipping publishes ShippingArranged and the order becomes COMPLETED" width="760">
+  </picture>
+</p>
+
+Each result event has two readers: the Order service's saga consumer, which advances the order status, and the next service in the chain. The happy path is shown. A failed payment moves the order to `FAILED`.
+
+<sub>Made with [Archify](https://github.com/tt-a1i/archify); each participant links to the code that implements it in [`assets/diagrams/order-saga-sequence.archify.json`](assets/diagrams/order-saga-sequence.archify.json).</sub>
+
 ### API Gateway Pattern (Project 4)
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐

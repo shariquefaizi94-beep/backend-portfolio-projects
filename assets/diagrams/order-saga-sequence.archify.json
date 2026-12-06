@@ -1,0 +1,210 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Order saga \u2014 happy path, one event at a time",
+  "output": "order-saga-sequence.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "repository": {
+   "url": "https://github.com/shariquefaizi94-beep/backend-portfolio-projects",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "c18f61b8f06a7c4c1b966587df24cce122a80989"
+  }
+ },
+ "participants": [
+  {
+   "id": "client",
+   "type": "external",
+   "label": "Client",
+   "sublabel": "REST caller"
+  },
+  {
+   "id": "order",
+   "type": "backend",
+   "label": "Order service",
+   "sublabel": "saga consumer",
+   "sources": [
+    {
+     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/service/OrderService.java",
+     "line": 54,
+     "label": "createOrder()"
+    },
+    {
+     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/kafka/consumer/SagaEventConsumer.java",
+     "line": 51,
+     "end_line": 64,
+     "label": "saga listeners"
+    }
+   ]
+  },
+  {
+   "id": "outbox",
+   "type": "messagebus",
+   "label": "Outbox poller",
+   "sublabel": "every 1 s \u2192 Kafka",
+   "sources": [
+    {
+     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/outbox/OutboxPoller.java",
+     "line": 57,
+     "end_line": 69,
+     "label": "pollAndPublish()"
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "type": "backend",
+   "label": "Payment",
+   "sublabel": "payment-service",
+   "sources": [
+    {
+     "path": "event-driven-order-platform/payment-service/src/main/java/com/nexaforge/payment/kafka/consumer/PaymentCommandConsumer.java",
+     "line": 42,
+     "label": "on OrderCreated"
+    }
+   ]
+  },
+  {
+   "id": "inv",
+   "type": "backend",
+   "label": "Inventory",
+   "sublabel": "inventory-service",
+   "sources": [
+    {
+     "path": "event-driven-order-platform/inventory-service/src/main/java/com/nexaforge/inventory/kafka/consumer/InventoryCommandConsumer.java",
+     "line": 41,
+     "label": "on PaymentCompleted"
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "type": "backend",
+   "label": "Shipping",
+   "sublabel": "shipping-service",
+   "sources": [
+    {
+     "path": "event-driven-order-platform/shipping-service/src/main/java/com/nexaforge/shipping/kafka/consumer/ShippingCommandConsumer.java",
+     "line": 35,
+     "label": "on InventoryReserved"
+    }
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "from": 150,
+   "to": 305,
+   "label": "Accept (one transaction)"
+  },
+  {
+   "from": 315,
+   "to": 580,
+   "label": "Choreography over Kafka"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m1",
+   "from": "client",
+   "to": "order",
+   "y": 185,
+   "label": "POST /api/v1/orders",
+   "variant": "emphasis",
+   "note": "same idempotency key returns the same order"
+  },
+  {
+   "id": "m2",
+   "from": "order",
+   "to": "outbox",
+   "y": 245,
+   "label": "order + OrderCreated row",
+   "variant": "default",
+   "note": "one DB transaction"
+  },
+  {
+   "id": "m3",
+   "from": "order",
+   "to": "client",
+   "y": 290,
+   "label": "201 PAYMENT_PROCESSING",
+   "variant": "return"
+  },
+  {
+   "id": "m4",
+   "from": "outbox",
+   "to": "pay",
+   "y": 335,
+   "label": "order-events: OrderCreated",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m5",
+   "from": "pay",
+   "to": "order",
+   "y": 375,
+   "label": "payment-events: PaymentCompleted",
+   "note": "PAYMENT_COMPLETED"
+  },
+  {
+   "id": "m6",
+   "from": "pay",
+   "to": "inv",
+   "y": 430,
+   "label": "PaymentCompleted",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m7",
+   "from": "inv",
+   "to": "order",
+   "y": 465,
+   "label": "inventory-events: InventoryReserved",
+   "note": "INVENTORY_RESERVED"
+  },
+  {
+   "id": "m8",
+   "from": "inv",
+   "to": "ship",
+   "y": 520,
+   "label": "InventoryReserved",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m9",
+   "from": "ship",
+   "to": "order",
+   "y": 555,
+   "label": "shipping-events: ShippingArranged",
+   "note": "SHIPPING_ARRANGED \u2192 COMPLETED"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "order",
+   "from": 180,
+   "to": 296,
+   "type": "backend"
+  },
+  {
+   "participant": "pay",
+   "from": 330,
+   "to": 435,
+   "type": "backend"
+  },
+  {
+   "participant": "inv",
+   "from": 425,
+   "to": 525,
+   "type": "backend"
+  },
+  {
+   "participant": "ship",
+   "from": 515,
+   "to": 560,
+   "type": "backend"
+  }
+ ]
+}
