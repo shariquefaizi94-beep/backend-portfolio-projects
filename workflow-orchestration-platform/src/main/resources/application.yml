@@ -59,7 +59,7 @@ spring:
       auto-offset-reset: earliest
       enable-auto-commit: false
       properties:
-        spring.json.trusted.packages: com.nexaforge.workflow.domain.event
+        spring.json.trusted.packages: com.portfolio.workflow.domain.event
     listener:
       ack-mode: manual
       concurrency: 3
@@ -114,7 +114,7 @@ management:
 # Logging
 logging:
   level:
-    com.nexaforge.workflow: DEBUG
+    com.portfolio.workflow: DEBUG
     org.springframework.kafka: INFO
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-}] [%X{spanId:-}] %-5level %logger{36} - %msg%n"

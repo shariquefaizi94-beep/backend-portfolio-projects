@@ -1,7 +1,7 @@
 # Analytics API Dockerfile
 FROM eclipse-temurin:21-jre-alpine
 
-LABEL maintainer="nexaforge"
+LABEL maintainer="Sharique Faizi"
 LABEL description="Analytics API - REST API for real-time analytics queries"
 
 WORKDIR /app

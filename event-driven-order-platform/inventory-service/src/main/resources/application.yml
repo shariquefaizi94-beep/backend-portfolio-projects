@@ -44,4 +44,4 @@ management:
         enabled: true
 logging:
   level:
-    com.nexaforge.inventory: DEBUG
+    com.portfolio.inventory: DEBUG

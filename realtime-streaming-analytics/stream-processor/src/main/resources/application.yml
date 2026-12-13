@@ -41,4 +41,4 @@ management:
 
 logging:
   level:
-    com.nexaforge.processor: INFO
+    com.portfolio.processor: INFO

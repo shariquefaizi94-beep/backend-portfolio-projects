@@ -27,12 +27,12 @@
    "sublabel": "saga consumer",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/service/OrderService.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/service/OrderService.java",
      "line": 54,
      "label": "createOrder()"
     },
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/kafka/consumer/SagaEventConsumer.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/kafka/consumer/SagaEventConsumer.java",
      "line": 51,
      "end_line": 64,
      "label": "saga listeners"
@@ -46,7 +46,7 @@
    "sublabel": "every 1 s \u2192 Kafka",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/outbox/OutboxPoller.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/outbox/OutboxPoller.java",
      "line": 57,
      "end_line": 69,
      "label": "pollAndPublish()"
@@ -60,7 +60,7 @@
    "sublabel": "payment-service",
    "sources": [
     {
-     "path": "event-driven-order-platform/payment-service/src/main/java/com/nexaforge/payment/kafka/consumer/PaymentCommandConsumer.java",
+     "path": "event-driven-order-platform/payment-service/src/main/java/com/portfolio/payment/kafka/consumer/PaymentCommandConsumer.java",
      "line": 42,
      "label": "on OrderCreated"
     }
@@ -73,7 +73,7 @@
    "sublabel": "inventory-service",
    "sources": [
     {
-     "path": "event-driven-order-platform/inventory-service/src/main/java/com/nexaforge/inventory/kafka/consumer/InventoryCommandConsumer.java",
+     "path": "event-driven-order-platform/inventory-service/src/main/java/com/portfolio/inventory/kafka/consumer/InventoryCommandConsumer.java",
      "line": 41,
      "label": "on PaymentCompleted"
     }
@@ -86,7 +86,7 @@
    "sublabel": "shipping-service",
    "sources": [
     {
-     "path": "event-driven-order-platform/shipping-service/src/main/java/com/nexaforge/shipping/kafka/consumer/ShippingCommandConsumer.java",
+     "path": "event-driven-order-platform/shipping-service/src/main/java/com/portfolio/shipping/kafka/consumer/ShippingCommandConsumer.java",
      "line": 35,
      "label": "on InventoryReserved"
     }

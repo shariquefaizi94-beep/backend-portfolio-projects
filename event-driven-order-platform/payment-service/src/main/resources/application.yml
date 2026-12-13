@@ -47,6 +47,6 @@ management:
         enabled: true
 logging:
   level:
-    com.nexaforge.payment: DEBUG
+    com.portfolio.payment: DEBUG
   pattern:
     console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

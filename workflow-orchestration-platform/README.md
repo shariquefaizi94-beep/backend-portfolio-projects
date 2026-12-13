@@ -128,7 +128,7 @@ curl -s http://localhost:8080/api/v1/workflows/{workflow-id} | jq .
 ## Project Structure
 
 ```
-├── src/main/java/com/nexaforge/workflow/
+├── src/main/java/com/portfolio/workflow/
 │   ├── config/              # Spring configuration
 │   ├── controller/          # REST controllers and DTOs
 │   ├── domain/

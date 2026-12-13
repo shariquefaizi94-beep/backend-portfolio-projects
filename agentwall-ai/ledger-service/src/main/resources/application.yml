@@ -32,8 +32,8 @@ spring:
       auto-offset-reset: earliest
       enable-auto-commit: false
       properties:
-        spring.json.trusted.packages: com.nexaforge.agentwall.common
-        spring.json.value.default.type: com.nexaforge.agentwall.common.LedgerEventMessage
+        spring.json.trusted.packages: com.portfolio.agentwall.common
+        spring.json.value.default.type: com.portfolio.agentwall.common.LedgerEventMessage
     listener:
       ack-mode: manual
       # Pinned to 1: the hash chain has exactly one writer by design (see LedgerChainService).
@@ -58,6 +58,6 @@ management:
 
 logging:
   level:
-    com.nexaforge.agentwall: DEBUG
+    com.portfolio.agentwall: DEBUG
   pattern:
     console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

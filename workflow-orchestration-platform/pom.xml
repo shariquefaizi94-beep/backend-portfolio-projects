@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.nexaforge</groupId>
+    <groupId>com.portfolio</groupId>
     <artifactId>workflow-orchestration-platform</artifactId>
     <version>1.0.0</version>
     <name>Workflow Orchestration Platform</name>

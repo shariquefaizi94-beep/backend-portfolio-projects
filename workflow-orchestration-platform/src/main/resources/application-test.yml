@@ -27,4 +27,4 @@ spring:
 
 logging:
   level:
-    com.nexaforge.workflow: DEBUG
+    com.portfolio.workflow: DEBUG

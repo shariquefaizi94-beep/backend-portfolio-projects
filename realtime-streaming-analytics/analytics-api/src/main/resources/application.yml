@@ -27,4 +27,4 @@ management:
 
 logging:
   level:
-    com.nexaforge.analytics: DEBUG
+    com.portfolio.analytics: DEBUG

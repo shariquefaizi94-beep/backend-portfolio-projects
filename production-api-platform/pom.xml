@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.nexaforge</groupId>
+    <groupId>com.portfolio</groupId>
     <artifactId>production-api-platform</artifactId>
     <version>1.0.0</version>
     <name>Production API Platform</name>

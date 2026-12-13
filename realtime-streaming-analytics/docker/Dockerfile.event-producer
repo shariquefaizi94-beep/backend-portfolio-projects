@@ -1,7 +1,7 @@
 # Event Producer Dockerfile
 FROM eclipse-temurin:21-jre-alpine
 
-LABEL maintainer="nexaforge"
+LABEL maintainer="Sharique Faizi"
 LABEL description="Event Producer - Synthetic event generator for Kafka ingestion"
 
 WORKDIR /app

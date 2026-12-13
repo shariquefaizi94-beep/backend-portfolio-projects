@@ -27,6 +27,6 @@ management:
 
 logging:
   level:
-    com.nexaforge.agentwall: DEBUG
+    com.portfolio.agentwall: DEBUG
   pattern:
     console: "%d{ISO8601} [%thread] [%X{correlationId:-}] %-5level %logger{36} - %msg%n"

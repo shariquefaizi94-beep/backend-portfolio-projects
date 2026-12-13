@@ -1,7 +1,7 @@
 # Stream Processor Dockerfile
 FROM eclipse-temurin:21-jre-alpine
 
-LABEL maintainer="nexaforge"
+LABEL maintainer="Sharique Faizi"
 LABEL description="Stream Processor - Kafka consumer with windowed aggregation"
 
 WORKDIR /app

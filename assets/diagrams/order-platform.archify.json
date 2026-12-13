@@ -41,12 +41,12 @@
    "tag": "idempotency key",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/controller/OrderController.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/controller/OrderController.java",
      "line": 35,
      "label": "create order"
     },
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/service/OrderService.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/service/OrderService.java",
      "line": 54,
      "label": "@Transactional"
     }
@@ -65,7 +65,7 @@
    "sublabel": "order + outbox row, one TX",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/service/OrderService.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/service/OrderService.java",
      "line": 130,
      "end_line": 145,
      "label": "publishToOutbox()"
@@ -85,7 +85,7 @@
    "sublabel": "@Scheduled publish",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/outbox/OutboxPoller.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/outbox/OutboxPoller.java",
      "line": 57,
      "end_line": 79,
      "label": "poll + send"
@@ -118,12 +118,12 @@
    "tag": "idempotent",
    "sources": [
     {
-     "path": "event-driven-order-platform/payment-service/src/main/java/com/nexaforge/payment/kafka/consumer/PaymentCommandConsumer.java",
+     "path": "event-driven-order-platform/payment-service/src/main/java/com/portfolio/payment/kafka/consumer/PaymentCommandConsumer.java",
      "line": 42,
      "label": "on order-events"
     },
     {
-     "path": "event-driven-order-platform/payment-service/src/main/java/com/nexaforge/payment/service/PaymentService.java",
+     "path": "event-driven-order-platform/payment-service/src/main/java/com/portfolio/payment/service/PaymentService.java",
      "line": 29,
      "label": "idempotency"
     }
@@ -142,7 +142,7 @@
    "sublabel": ":8083 \u00b7 own PostgreSQL",
    "sources": [
     {
-     "path": "event-driven-order-platform/inventory-service/src/main/java/com/nexaforge/inventory/kafka/consumer/InventoryCommandConsumer.java",
+     "path": "event-driven-order-platform/inventory-service/src/main/java/com/portfolio/inventory/kafka/consumer/InventoryCommandConsumer.java",
      "line": 41,
      "label": "on payment-events"
     }
@@ -161,7 +161,7 @@
    "sublabel": ":8084 \u00b7 own PostgreSQL",
    "sources": [
     {
-     "path": "event-driven-order-platform/shipping-service/src/main/java/com/nexaforge/shipping/kafka/consumer/ShippingCommandConsumer.java",
+     "path": "event-driven-order-platform/shipping-service/src/main/java/com/portfolio/shipping/kafka/consumer/ShippingCommandConsumer.java",
      "line": 35,
      "label": "on inventory-events"
     }
@@ -180,7 +180,7 @@
    "sublabel": "updates order status",
    "sources": [
     {
-     "path": "event-driven-order-platform/order-service/src/main/java/com/nexaforge/order/kafka/consumer/SagaEventConsumer.java",
+     "path": "event-driven-order-platform/order-service/src/main/java/com/portfolio/order/kafka/consumer/SagaEventConsumer.java",
      "line": 51,
      "end_line": 61,
      "label": "result listeners"
@@ -200,7 +200,7 @@
    "sublabel": ":8085 \u00b7 all saga events",
    "sources": [
     {
-     "path": "event-driven-order-platform/notification-service/src/main/java/com/nexaforge/notification/kafka/consumer/NotificationConsumer.java",
+     "path": "event-driven-order-platform/notification-service/src/main/java/com/portfolio/notification/kafka/consumer/NotificationConsumer.java",
      "line": 24,
      "label": "listeners"
     }

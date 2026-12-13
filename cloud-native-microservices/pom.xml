@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.nexaforge</groupId>
+    <groupId>com.portfolio</groupId>
     <artifactId>cloud-native-microservices</artifactId>
     <version>1.0.0</version>
     <name>Cloud Native Microservices</name>

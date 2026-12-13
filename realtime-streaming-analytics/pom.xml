@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.nexaforge</groupId>
+    <groupId>com.portfolio</groupId>
     <artifactId>realtime-streaming-analytics</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
